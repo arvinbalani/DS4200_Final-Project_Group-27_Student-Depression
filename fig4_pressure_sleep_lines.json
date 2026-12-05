@@ -1,0 +1,640 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300
+    },
+    "axis": {
+      "labelFontSize": 12,
+      "titleFontSize": 13
+    },
+    "header": {
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 16
+    }
+  },
+  "data": {
+    "name": "rates"
+  },
+  "datasets": {
+    "rates": [
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "5-6 hours",
+        "Academic Pressure": 1,
+        "n_students": 493,
+        "depression_rate": 0.07910750507099391
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "5-6 hours",
+        "Academic Pressure": 2,
+        "n_students": 404,
+        "depression_rate": 0.20297029702970298
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "5-6 hours",
+        "Academic Pressure": 3,
+        "n_students": 559,
+        "depression_rate": 0.37924865831842575
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "5-6 hours",
+        "Academic Pressure": 4,
+        "n_students": 438,
+        "depression_rate": 0.5593607305936074
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "5-6 hours",
+        "Academic Pressure": 5,
+        "n_students": 383,
+        "depression_rate": 0.7180156657963447
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "7-8 hours",
+        "Academic Pressure": 1,
+        "n_students": 601,
+        "depression_rate": 0.08985024958402663
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "7-8 hours",
+        "Academic Pressure": 2,
+        "n_students": 407,
+        "depression_rate": 0.17936117936117937
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "7-8 hours",
+        "Academic Pressure": 3,
+        "n_students": 712,
+        "depression_rate": 0.3553370786516854
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "7-8 hours",
+        "Academic Pressure": 4,
+        "n_students": 417,
+        "depression_rate": 0.592326139088729
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "7-8 hours",
+        "Academic Pressure": 5,
+        "n_students": 458,
+        "depression_rate": 0.7270742358078602
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "Less than 5 hours",
+        "Academic Pressure": 1,
+        "n_students": 666,
+        "depression_rate": 0.11561561561561562
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "Less than 5 hours",
+        "Academic Pressure": 2,
+        "n_students": 513,
+        "depression_rate": 0.19883040935672514
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "Less than 5 hours",
+        "Academic Pressure": 3,
+        "n_students": 734,
+        "depression_rate": 0.41689373297002724
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "Less than 5 hours",
+        "Academic Pressure": 4,
+        "n_students": 529,
+        "depression_rate": 0.667296786389414
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "Less than 5 hours",
+        "Academic Pressure": 5,
+        "n_students": 581,
+        "depression_rate": 0.7865748709122203
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "More than 8 hours",
+        "Academic Pressure": 1,
+        "n_students": 559,
+        "depression_rate": 0.06440071556350627
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "More than 8 hours",
+        "Academic Pressure": 2,
+        "n_students": 403,
+        "depression_rate": 0.11662531017369727
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "More than 8 hours",
+        "Academic Pressure": 3,
+        "n_students": 564,
+        "depression_rate": 0.3067375886524823
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "More than 8 hours",
+        "Academic Pressure": 4,
+        "n_students": 365,
+        "depression_rate": 0.5150684931506849
+      },
+      {
+        "Financial Stress Level": "Low (1-2)",
+        "Sleep Duration": "More than 8 hours",
+        "Academic Pressure": 5,
+        "n_students": 378,
+        "depression_rate": 0.6507936507936508
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "5-6 hours",
+        "Academic Pressure": 1,
+        "n_students": 219,
+        "depression_rate": 0.2009132420091324
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "5-6 hours",
+        "Academic Pressure": 2,
+        "n_students": 182,
+        "depression_rate": 0.37362637362637363
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "5-6 hours",
+        "Academic Pressure": 3,
+        "n_students": 309,
+        "depression_rate": 0.5857605177993528
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "5-6 hours",
+        "Academic Pressure": 4,
+        "n_students": 220,
+        "depression_rate": 0.7909090909090909
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "5-6 hours",
+        "Academic Pressure": 5,
+        "n_students": 272,
+        "depression_rate": 0.7977941176470589
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "7-8 hours",
+        "Academic Pressure": 1,
+        "n_students": 225,
+        "depression_rate": 0.2088888888888889
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "7-8 hours",
+        "Academic Pressure": 2,
+        "n_students": 192,
+        "depression_rate": 0.4166666666666667
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "7-8 hours",
+        "Academic Pressure": 3,
+        "n_students": 401,
+        "depression_rate": 0.6209476309226932
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "7-8 hours",
+        "Academic Pressure": 4,
+        "n_students": 222,
+        "depression_rate": 0.7927927927927928
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "7-8 hours",
+        "Academic Pressure": 5,
+        "n_students": 334,
+        "depression_rate": 0.8772455089820359
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "Less than 5 hours",
+        "Academic Pressure": 1,
+        "n_students": 227,
+        "depression_rate": 0.23788546255506607
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "Less than 5 hours",
+        "Academic Pressure": 2,
+        "n_students": 218,
+        "depression_rate": 0.43577981651376146
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "Less than 5 hours",
+        "Academic Pressure": 3,
+        "n_students": 398,
+        "depression_rate": 0.628140703517588
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "Less than 5 hours",
+        "Academic Pressure": 4,
+        "n_students": 271,
+        "depression_rate": 0.8376383763837638
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "Less than 5 hours",
+        "Academic Pressure": 5,
+        "n_students": 385,
+        "depression_rate": 0.9116883116883117
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "More than 8 hours",
+        "Academic Pressure": 1,
+        "n_students": 256,
+        "depression_rate": 0.15625
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "More than 8 hours",
+        "Academic Pressure": 2,
+        "n_students": 174,
+        "depression_rate": 0.3045977011494253
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "More than 8 hours",
+        "Academic Pressure": 3,
+        "n_students": 276,
+        "depression_rate": 0.5036231884057971
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "More than 8 hours",
+        "Academic Pressure": 4,
+        "n_students": 185,
+        "depression_rate": 0.6756756756756757
+      },
+      {
+        "Financial Stress Level": "Medium (3)",
+        "Sleep Duration": "More than 8 hours",
+        "Academic Pressure": 5,
+        "n_students": 245,
+        "depression_rate": 0.8489795918367347
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "5-6 hours",
+        "Academic Pressure": 1,
+        "n_students": 348,
+        "depression_rate": 0.3132183908045977
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "5-6 hours",
+        "Academic Pressure": 2,
+        "n_students": 371,
+        "depression_rate": 0.5309973045822103
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "5-6 hours",
+        "Academic Pressure": 3,
+        "n_students": 766,
+        "depression_rate": 0.7637075718015666
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "5-6 hours",
+        "Academic Pressure": 4,
+        "n_students": 557,
+        "depression_rate": 0.8725314183123878
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "5-6 hours",
+        "Academic Pressure": 5,
+        "n_students": 652,
+        "depression_rate": 0.9171779141104295
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "7-8 hours",
+        "Academic Pressure": 1,
+        "n_students": 429,
+        "depression_rate": 0.36596736596736595
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "7-8 hours",
+        "Academic Pressure": 2,
+        "n_students": 433,
+        "depression_rate": 0.581986143187067
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "7-8 hours",
+        "Academic Pressure": 3,
+        "n_students": 1019,
+        "depression_rate": 0.788027477919529
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "7-8 hours",
+        "Academic Pressure": 4,
+        "n_students": 654,
+        "depression_rate": 0.8715596330275229
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "7-8 hours",
+        "Academic Pressure": 5,
+        "n_students": 831,
+        "depression_rate": 0.9314079422382672
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "Less than 5 hours",
+        "Academic Pressure": 1,
+        "n_students": 398,
+        "depression_rate": 0.4296482412060301
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "Less than 5 hours",
+        "Academic Pressure": 2,
+        "n_students": 490,
+        "depression_rate": 0.6775510204081633
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "Less than 5 hours",
+        "Academic Pressure": 3,
+        "n_students": 1018,
+        "depression_rate": 0.8320235756385069
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "Less than 5 hours",
+        "Academic Pressure": 4,
+        "n_students": 770,
+        "depression_rate": 0.8909090909090909
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "Less than 5 hours",
+        "Academic Pressure": 5,
+        "n_students": 1101,
+        "depression_rate": 0.9482288828337875
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "More than 8 hours",
+        "Academic Pressure": 1,
+        "n_students": 378,
+        "depression_rate": 0.2751322751322751
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "More than 8 hours",
+        "Academic Pressure": 2,
+        "n_students": 383,
+        "depression_rate": 0.4725848563968668
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "More than 8 hours",
+        "Academic Pressure": 3,
+        "n_students": 686,
+        "depression_rate": 0.6938775510204082
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "More than 8 hours",
+        "Academic Pressure": 4,
+        "n_students": 516,
+        "depression_rate": 0.8527131782945736
+      },
+      {
+        "Financial Stress Level": "High (4-5)",
+        "Sleep Duration": "More than 8 hours",
+        "Academic Pressure": 5,
+        "n_students": 665,
+        "depression_rate": 0.9218045112781955
+      }
+    ]
+  },
+  "facet": {
+    "column": {
+      "field": "Financial Stress Level",
+      "type": "nominal",
+      "sort": [
+        "Low (1-2)",
+        "Medium (3)",
+        "High (4-5)"
+      ],
+      "title": "Financial stress"
+    }
+  },
+  "spec": {
+    "width": 230,
+    "height": 280,
+    "layer": [
+      {
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.5
+        },
+        "encoding": {
+          "x": {
+            "field": "Academic Pressure",
+            "type": "ordinal",
+            "title": "Academic pressure (1 = low, 5 = high)",
+            "axis": {
+              "labelAngle": 0
+            }
+          },
+          "y": {
+            "field": "depression_rate",
+            "type": "quantitative",
+            "title": "Depression rate",
+            "scale": {
+              "domain": [
+                0,
+                1
+              ]
+            },
+            "axis": {
+              "format": "%"
+            }
+          },
+          "color": {
+            "field": "Sleep Duration",
+            "type": "nominal",
+            "sort": [
+              "Less than 5 hours",
+              "5-6 hours",
+              "7-8 hours",
+              "More than 8 hours"
+            ],
+            "scale": {
+              "domain": [
+                "Less than 5 hours",
+                "5-6 hours",
+                "7-8 hours",
+                "More than 8 hours"
+              ],
+              "range": [
+                "#b2182b",
+                "#ef8a62",
+                "#67a9cf",
+                "#2166ac"
+              ]
+            },
+            "legend": {
+              "title": "Sleep per night (click to highlight)"
+            }
+          },
+          "opacity": {
+            "condition": {
+              "param": "sleep_sel",
+              "value": 1
+            },
+            "value": 0.15
+          }
+        },
+        "params": [
+          {
+            "name": "sleep_sel",
+            "select": {
+              "type": "point",
+              "fields": [
+                "Sleep Duration"
+              ]
+            },
+            "bind": "legend"
+          }
+        ]
+      },
+      {
+        "mark": {
+          "type": "point",
+          "filled": true,
+          "size": 60
+        },
+        "encoding": {
+          "x": {
+            "field": "Academic Pressure",
+            "type": "ordinal",
+            "title": "Academic pressure (1 = low, 5 = high)",
+            "axis": {
+              "labelAngle": 0
+            }
+          },
+          "y": {
+            "field": "depression_rate",
+            "type": "quantitative",
+            "title": "Depression rate",
+            "scale": {
+              "domain": [
+                0,
+                1
+              ]
+            },
+            "axis": {
+              "format": "%"
+            }
+          },
+          "color": {
+            "field": "Sleep Duration",
+            "type": "nominal",
+            "sort": [
+              "Less than 5 hours",
+              "5-6 hours",
+              "7-8 hours",
+              "More than 8 hours"
+            ],
+            "scale": {
+              "domain": [
+                "Less than 5 hours",
+                "5-6 hours",
+                "7-8 hours",
+                "More than 8 hours"
+              ],
+              "range": [
+                "#b2182b",
+                "#ef8a62",
+                "#67a9cf",
+                "#2166ac"
+              ]
+            },
+            "legend": {
+              "title": "Sleep per night (click to highlight)"
+            }
+          },
+          "opacity": {
+            "condition": {
+              "param": "sleep_sel",
+              "value": 1
+            },
+            "value": 0.15
+          },
+          "tooltip": [
+            {
+              "field": "Financial Stress Level",
+              "type": "nominal",
+              "title": "Financial stress"
+            },
+            {
+              "field": "Sleep Duration",
+              "type": "nominal",
+              "title": "Sleep"
+            },
+            {
+              "field": "Academic Pressure",
+              "type": "ordinal",
+              "title": "Academic pressure"
+            },
+            {
+              "field": "depression_rate",
+              "type": "quantitative",
+              "title": "Depression rate",
+              "format": ".1%"
+            },
+            {
+              "field": "n_students",
+              "type": "quantitative",
+              "title": "Students",
+              "format": ","
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "title": {
+    "text": "Academic Pressure Drives Depression; Sleep Matters Less as Pressure Rises",
+    "subtitle": "Share of students labeled depressed, by academic pressure, sleep and financial stress"
+  }
+}

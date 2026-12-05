@@ -42,7 +42,7 @@
       <span class="scale-bar"></span>
       <span class="scale-end">95%</span>
     </div>
-    <p class="scale-note">Range of depression rates across the student groups in Figure 4.</p>
+    <p class="scale-note">Range of depression rates across the student groups in Figure 5.</p>
     <p class="team">Team: Anjola, Alston and Arvin</p>
   </section>
 
@@ -99,13 +99,13 @@
     <h2 class="section-title">Visualizations</h2>
     <p class="section-intro">
       The figures move from who is affected, to where, to which habits and pressures matter
-      most, ending with how the strongest factors combine.
+      most, ending with how the strongest factors combine and whether sleep changes the picture.
     </p>
 
     <!--
       HOW TO ADD A FIGURE
       1. Write scripts/figN_name.py that saves charts/figN_name.json (chart.save(...)).
-      2. Copy the Figure 4 block and set data-spec to your JSON path.
+      2. Copy the Figure 4 or 5 block and set data-spec to your JSON path.
       3. Fill in the title, the "how to read" line and the takeaway.
     -->
 
@@ -136,6 +136,29 @@
     <figure class="viz" id="fig4">
       <figcaption class="viz-head">
         <span class="viz-num">Figure 4</span>
+        <h3>Academic pressure and financial stress compound each other</h3>
+        <p class="viz-how">Heatmap with hover details. Hover over a cell to see its exact depression rate and number of students.</p>
+      </figcaption>
+      <div class="chart-scroll">
+        <div class="chart" data-spec="charts/fig1_pressure_heatmap.json"></div>
+      </div>
+      <div class="takeaway">
+        <h4>Takeaway</h4>
+        <p>
+          Depression rises along both axes. Students low on both pressures have a 7%
+          depression rate; students high on both reach 95%. Academic pressure carries more
+          weight: at the lowest financial stress, moving from academic pressure 1 to 5 lifts
+          the rate from 7% to 68%, while at the lowest academic pressure, moving financial
+          stress from 1 to 5 lifts it only to 43%. Cells are colored against the overall rate
+          of 58.5%, so red cells are groups worse off than the average student. Figure 5 adds
+          sleep to see whether it changes this pattern.
+        </p>
+      </div>
+    </figure>
+
+    <figure class="viz" id="fig5">
+      <figcaption class="viz-head">
+        <span class="viz-num">Figure 5</span>
         <h3>How academic pressure, financial stress and sleep combine</h3>
         <p class="viz-how">
           Interactive. Click a sleep group in the legend to highlight its line in every panel

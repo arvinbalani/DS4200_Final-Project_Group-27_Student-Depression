@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapping the Pressure Points | DS4200</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Vega libraries render the Altair charts. These match the versions your Altair
+       install embeds in notebooks; keep them in sync if you upgrade Altair. -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Sections">
+    <a href="#intro">Introduction</a>
+    <a href="#data">Data</a>
+    <a href="#figures">Visualizations</a>
+    <a href="#findings">Findings</a>
+    <a href="#references">References</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <p class="course">DS4200 Information Presentation and Visualization, Fall 2026</p>
+    <h1>Mapping the pressure points: which factors are linked to depression among students in India?</h1>
+    <p class="lede">
+      Using survey responses from about 28,000 students across India, we look at how academic
+      pressure, financial stress, sleep, diet and study habits line up with depression, and
+      which of them most strongly signal risk.
+    </p>
+    <!-- The scale band mirrors the red-blue color scale used across the site -->
+    <div class="scale-band" role="img" aria-label="Depression rate scale from 6 percent to 95 percent">
+      <span class="scale-end">6%</span>
+      <span class="scale-bar"></span>
+      <span class="scale-end">95%</span>
+    </div>
+    <p class="scale-note">Range of depression rates across the student groups in Figure 4.</p>
+    <p class="team">Team: Anjola, Alston and Arvin</p>
+  </section>
+
+  <section id="intro" class="prose">
+    <h2>Introduction</h2>
+    <p>
+      Depression is among the most common mental health challenges facing university students,
+      and the move into higher education often brings academic pressure, financial strain,
+      irregular sleep and new social demands all at once. A meta-analysis of studies from low-
+      and middle-income countries put the pooled prevalence of depressive symptoms among
+      university students at 24.4%, and an umbrella review of 61 meta-analyses reported a
+      global median prevalence of 32%. Despite these numbers, depression often goes unnoticed
+      until it is severe, so it matters to understand which everyday factors are most closely
+      tied to it.
+    </p>
+    <p>
+      We visualize these factors side by side to show which ones most strongly signal risk,
+      and where earlier support from universities could make the biggest difference. Our
+      tasks are to:
+    </p>
+    <ul>
+      <li>describe how common depression is overall and how it varies by gender, age and degree level,</li>
+      <li>compare depression rates across the major cities in the dataset,</li>
+      <li>rank how strongly academic pressure, financial stress, study habits and academic performance relate to depression,</li>
+      <li>test how sleep and diet relate to depression,</li>
+      <li>combine the findings into a profile of a high-risk student.</li>
+    </ul>
+  </section>
+
+  <section id="data" class="prose">
+    <h2>Data</h2>
+    <p>
+      We use the <a href="https://www.kaggle.com/" target="_blank" rel="noopener">Student Depression Dataset</a>
+      <!-- TODO: replace with the exact Kaggle dataset URL -->
+      from Kaggle, created by Shodolamu Opeyemi to help understand depression levels among
+      students. It has 27,901 rows and 18 columns; each row is one student. The attributes fall
+      into four groups: demographics (age, gender, city, degree), academic life (academic
+      pressure, CGPA, study satisfaction, work/study hours), lifestyle (sleep duration, dietary
+      habits, financial stress) and mental health history (family history of mental illness).
+      The target, <em>Depression</em>, is a yes/no label.
+    </p>
+    <p>
+      To prepare the data we keep only respondents whose profession is &ldquo;Student,&rdquo;
+      drop invalid ratings and near-empty columns such as work pressure and job satisfaction,
+      treat a CGPA of 0 as missing, correct the misspelled city &ldquo;Khaziabad&rdquo; to
+      Ghaziabad, and keep only cities with enough respondents. All respondents are in India,
+      so our findings may not carry over to students elsewhere. The pressure ratings are
+      self-reported on a 1&ndash;5 scale and the data does not say how depression was assessed,
+      so every result here is an association, not a cause.
+    </p>
+  </section>
+
+  <section id="figures">
+    <h2 class="section-title">Visualizations</h2>
+    <p class="section-intro">
+      The figures move from who is affected, to where, to which habits and pressures matter
+      most, ending with how the strongest factors combine.
+    </p>
+
+    <!--
+      HOW TO ADD A FIGURE
+      1. Write scripts/figN_name.py that saves charts/figN_name.json (chart.save(...)).
+      2. Copy the Figure 4 block and set data-spec to your JSON path.
+      3. Fill in the title, the "how to read" line and the takeaway.
+    -->
+
+    <figure class="viz viz-pending" id="fig1">
+      <figcaption class="viz-head">
+        <span class="viz-num">Figure 1</span>
+        <h3>Who is most affected: depression rate by age, gender and degree level</h3>
+        <p class="viz-how">Planned: bar charts by age group, colored by gender, one panel per degree level. Owner: TBD</p>
+      </figcaption>
+    </figure>
+
+    <figure class="viz viz-pending" id="fig2">
+      <figcaption class="viz-head">
+        <span class="viz-num">Figure 2</span>
+        <h3>Where: depression rates across cities in India</h3>
+        <p class="viz-how">Planned: map with circles sized by number of respondents and labeled with depression rate. Owner: TBD</p>
+      </figcaption>
+    </figure>
+
+    <figure class="viz viz-pending" id="fig3">
+      <figcaption class="viz-head">
+        <span class="viz-num">Figure 3</span>
+        <h3>Study habits, diet and academic performance</h3>
+        <p class="viz-how">Planned: depression rate by study hours, study satisfaction, CGPA and dietary habits. Owner: TBD</p>
+      </figcaption>
+    </figure>
+
+    <figure class="viz" id="fig4">
+      <figcaption class="viz-head">
+        <span class="viz-num">Figure 4</span>
+        <h3>How academic pressure, financial stress and sleep combine</h3>
+        <p class="viz-how">
+          Interactive. Click a sleep group in the legend to highlight its line in every panel
+          (click empty space to reset), and hover over a point for the exact rate and number of
+          students.
+        </p>
+      </figcaption>
+      <div class="chart-scroll">
+        <div class="chart" data-spec="charts/fig4_pressure_sleep_lines.json"></div>
+      </div>
+      <div class="takeaway">
+        <h4>Takeaway</h4>
+        <p>
+          This faceted line chart shows how the depression rate changes with academic pressure
+          (1 to 5), with a separate line for each sleep group and one panel per financial stress
+          level. Academic pressure is the strongest driver: rates climb steadily in every panel,
+          from roughly 7&ndash;12% at pressure 1 to 65&ndash;79% at pressure 5 under low
+          financial stress. High financial stress raises the starting point (28&ndash;43% even at
+          the lowest pressure), so the two stressors compound each other. Students sleeping under
+          5 hours have the highest rates and those sleeping over 8 hours the lowest, but the lines
+          converge near 92&ndash;95% at the highest pressure, so sleep offers little protection
+          when academic pressure is extreme. These are observed associations, not proof of
+          causation.
+        </p>
+      </div>
+    </figure>
+  </section>
+
+  <section id="findings" class="prose">
+    <h2>Summary of findings</h2>
+    <!-- TODO (Arvin): finish once Figures 1-3 are in -->
+    <p>
+      So far, academic pressure is the factor most closely tied to depression in this data, and
+      financial stress adds to it at every level rather than overlapping with it. Sleep matters
+      most for students under moderate pressure; once pressure is extreme, nearly every group
+      reports depression. This points universities toward reducing academic pressure itself, not
+      only promoting healthy habits.
+    </p>
+    <h3 class="findings-sub">What could be done next</h3>
+    <p>
+      <!-- TODO: future work -->
+      Follow-up work could use data that tracks students over time, to see whether pressure
+      comes before depression, and could test whether these patterns hold outside India.
+    </p>
+  </section>
+
+  <section id="references" class="prose">
+    <h2>References</h2>
+    <ol class="refs">
+      <li>
+        Khan, M. N., Akhtar, P., Ijaz, S., &amp; Waqas, A. (2020). Prevalence of depressive
+        symptoms among university students in Pakistan: A systematic review and meta-analysis.
+        <em>Frontiers in Public Health, 8</em>, 603357.
+        <a href="https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2020.603357/full" target="_blank" rel="noopener">Read the article</a>
+      </li>
+      <li>
+        Akhtar, P., Ma, L., Waqas, A., et al. (2020). Prevalence of depression among university
+        students in low and middle income countries (LMICs): A systematic review and
+        meta-analysis. <em>Journal of Affective Disorders, 274</em>, 911&ndash;919.
+        <a href="https://scholar.xjtu.edu.cn/zh/publications/prevalence-of-depression-among-university-students-in-low-and-mid/" target="_blank" rel="noopener">Read the article</a>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>DS4200 group project, Northeastern University. Built with Altair and Vega-Lite.</p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

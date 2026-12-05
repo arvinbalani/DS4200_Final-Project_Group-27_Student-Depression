@@ -36,13 +36,6 @@
       pressure, financial stress, sleep, diet and study habits line up with depression, and
       which of them most strongly signal risk.
     </p>
-    <!-- The scale band mirrors the red-blue color scale used across the site -->
-    <div class="scale-band" role="img" aria-label="Depression rate scale from 6 percent to 95 percent">
-      <span class="scale-end">6%</span>
-      <span class="scale-bar"></span>
-      <span class="scale-end">95%</span>
-    </div>
-    <p class="scale-note">Range of depression rates across the student groups in Figure 5.</p>
     <p class="team">Team: Anjola, Alston and Arvin</p>
   </section>
 
@@ -98,28 +91,19 @@
   <section id="figures">
     <h2 class="section-title">Visualizations</h2>
     <p class="section-intro">
-      The figures move from who is affected, to where, to which habits and pressures matter
-      most, ending with how the strongest factors combine and whether sleep changes the picture.
+      Below are all of the visualizations, each showing a different finding from the data.
     </p>
 
     <!--
       HOW TO ADD A FIGURE
       1. Run your Altair script and save the chart as JSON (chart.save("figN.json")).
-      2. Copy the Figure 4 or 5 block, give the chart div a new id (e.g. fig1-chart).
+      2. Copy the Figure 3 or 4 block, give the chart div a new id (e.g. fig1-chart).
       3. At the bottom of this file, paste your JSON as a new spec and call showChart().
     -->
 
-    <figure class="viz viz-pending" id="fig1">
-      <figcaption class="viz-head">
-        <span class="viz-num">Figure 1</span>
-        <h3>Who is most affected: depression rate by age, gender and degree level</h3>
-        <p class="viz-how">Planned: bar charts by age group, colored by gender, one panel per degree level. Owner: TBD</p>
-      </figcaption>
-    </figure>
-
     <figure class="viz" id="fig2">
       <figcaption class="viz-head">
-        <span class="viz-num">Figure 2</span>
+        <span class="viz-num">Figure 1</span>
         <h3>Where: depression rates across cities in India</h3>
         <p class="viz-how">
           Map. Circles are sized by number of respondents and colored by depression rate. Hover
@@ -148,7 +132,7 @@
 
     <figure class="viz" id="fig3">
       <figcaption class="viz-head">
-        <span class="viz-num">Figure 3</span>
+        <span class="viz-num">Figure 2</span>
         <h3>Which individual factors are linked to depression</h3>
         <p class="viz-how">
           Interactive. Pick a factor from the dropdown to see the depression rate in each of its
@@ -183,7 +167,7 @@
 
     <figure class="viz" id="fig4">
       <figcaption class="viz-head">
-        <span class="viz-num">Figure 4</span>
+        <span class="viz-num">Figure 3</span>
         <h3>Academic pressure and financial stress compound each other</h3>
         <p class="viz-how">Heatmap with hover details. Hover over a cell to see its exact depression rate and number of students.</p>
       </figcaption>
@@ -198,7 +182,7 @@
           weight: at the lowest financial stress, moving from academic pressure 1 to 5 lifts
           the rate from 7% to 68%, while at the lowest academic pressure, moving financial
           stress from 1 to 5 lifts it only to 43%. Cells are colored against the overall rate
-          of 58.5%, so red cells are groups worse off than the average student. Figure 5 adds
+          of 58.5%, so red cells are groups worse off than the average student. Figure 4 adds
           sleep to see whether it changes this pattern.
         </p>
       </div>
@@ -206,7 +190,7 @@
 
     <figure class="viz" id="fig5">
       <figcaption class="viz-head">
-        <span class="viz-num">Figure 5</span>
+        <span class="viz-num">Figure 4</span>
         <h3>How academic pressure, financial stress and sleep combine</h3>
         <p class="viz-how">
           Interactive. Click a sleep group in the legend to highlight its line in every panel

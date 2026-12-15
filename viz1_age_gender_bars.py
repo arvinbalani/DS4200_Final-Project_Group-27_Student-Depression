@@ -1,9 +1,6 @@
 """
 Visualization 1 - Depression rate by age group and gender, split by degree level.
 
-Converted from ProjectDataVisualization.ipynb (originally matplotlib, rebuilt in
-Altair so it can export a Vega-Lite JSON spec).
-
 Run:  python viz1_age_gender_bars.py
 Writes viz1_age_gender_bars.json next to this script.
 """
@@ -16,12 +13,12 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "Student_Depression_Dataset.csv"
 OUT = HERE / "viz1_age_gender_bars.json"
 
-MIN_N = 30  # hide bars with too few students
+MIN_N = 30
 ORDER = ["Class 12", "Bachelor's", "Master's", "PhD"]
 AGES = ["18-21", "22-25", "26-29", "30-34"]  # 35+ dropped: only ~60 students total
 COLORS = {"Female": "#E69F00", "Male": "#0072B2"}  # Okabe-Ito
 
-# Group the 27 degree types into 4 levels so we can have readable panels
+# 27 degree types grouped into 4 levels
 LEVEL = {"Class 12": "Class 12", "PhD": "PhD"}
 for deg in ["B.Ed", "B.Com", "B.Arch", "BCA", "B.Tech", "BHM", "BSc", "B.Pharm",
             "MBBS", "BBA", "LLB", "BE", "BA"]:
@@ -30,7 +27,6 @@ for deg in ["MSc", "MCA", "M.Tech", "M.Ed", "M.Com", "M.Pharm", "MD", "MBA", "MA
             "LLM", "MHM", "ME"]:
     LEVEL[deg] = "Master's"
 
-# 1. Load + clean
 d = pd.read_csv(DATA)
 d = d[d["Profession"] == "Student"].copy()
 d["Level"] = d["Degree"].map(LEVEL)  # 'Others' (n=35) becomes NaN and is dropped
@@ -38,7 +34,6 @@ d = d.dropna(subset=["Level"])
 d["AgeGroup"] = pd.cut(d["Age"], [17, 21, 25, 29, 34, 100],
                        labels=["18-21", "22-25", "26-29", "30-34", "35+"])
 
-# 2. Aggregate
 stats = (d.groupby(["Level", "AgeGroup", "Gender"], observed=True)["Depression"]
            .agg(rate="mean", n="size").reset_index())
 stats["AgeGroup"] = stats["AgeGroup"].astype(str)
@@ -51,7 +46,6 @@ panel_order = [f"{lv} (n={level_n[lv]:,})" for lv in ORDER]
 
 overall = d["Depression"].mean() * 100
 
-# 3. Chart
 # Data lives on the layered chart so every layer (bars, labels, rule) is filtered
 # per panel by the facet.
 base = alt.Chart().encode(

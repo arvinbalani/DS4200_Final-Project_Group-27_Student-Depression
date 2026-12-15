@@ -19,7 +19,6 @@ SLEEP_ORDER = ["Less than 5 hours", "5-6 hours", "7-8 hours", "More than 8 hours
 SLEEP_COLORS = ["#b2182b", "#ef8a62", "#67a9cf", "#2166ac"]  # least sleep = red, most = blue
 FS_ORDER = ["Low (1-2)", "Medium (3)", "High (4-5)"]
 
-# 1. Load + clean
 df = pd.read_csv(DATA)
 df = df[df["Profession"] == "Student"]
 df = df[df["Academic Pressure"].between(1, 5) & df["Financial Stress"].between(1, 5)]
@@ -27,7 +26,6 @@ df = df[df["Sleep Duration"].isin(SLEEP_ORDER)]  # drops the 18 "Others" rows
 df["Academic Pressure"] = df["Academic Pressure"].astype(int)
 df["Financial Stress Level"] = pd.cut(df["Financial Stress"], bins=[0, 2, 3, 5], labels=FS_ORDER)
 
-# 2. Aggregate: one row per (stress level, sleep group, pressure)
 rates = (
     df.groupby(["Financial Stress Level", "Sleep Duration", "Academic Pressure"], observed=True)
     .agg(n_students=("Depression", "size"), depression_rate=("Depression", "mean"))
@@ -35,7 +33,6 @@ rates = (
 )
 rates["Financial Stress Level"] = rates["Financial Stress Level"].astype(str)
 
-# 3. Build the chart
 sleep_sel = alt.selection_point(fields=["Sleep Duration"], bind="legend")
 
 base = alt.Chart().encode(

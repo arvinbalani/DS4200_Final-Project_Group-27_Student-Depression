@@ -15,16 +15,14 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "Student_Depression_Dataset.csv"
 OUT = ROOT / "charts" / "fig1_pressure_heatmap.json"
 
-# 1. Load + clean
 df = pd.read_csv(DATA)
-df = df[df["Profession"] == "Student"]  # keep only students
+df = df[df["Profession"] == "Student"]
 
 # Both scales should be 1-5; drop the few 0s / NaNs
 df = df[df["Academic Pressure"].between(1, 5) & df["Financial Stress"].between(1, 5)]
 df["Academic Pressure"] = df["Academic Pressure"].astype(int)
 df["Financial Stress"] = df["Financial Stress"].astype(int)
 
-# 2. Aggregate: one row per (pressure, stress) cell
 cells = (
     df.groupby(["Academic Pressure", "Financial Stress"])
     .agg(n_students=("Depression", "size"), depression_rate=("Depression", "mean"))
@@ -35,7 +33,6 @@ cells["n_label"] = cells["n_students"].map("{:,}".format)
 
 overall_rate = df["Depression"].mean()
 
-# 3. Build the chart
 base = alt.Chart(cells).encode(
     x=alt.X("Financial Stress:O", title="Financial Stress (1 = low, 5 = high)",
             axis=alt.Axis(labelAngle=0)),

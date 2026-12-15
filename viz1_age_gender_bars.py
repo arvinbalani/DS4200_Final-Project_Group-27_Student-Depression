@@ -50,29 +50,28 @@ stats["Panel"] = stats["Level"].map(lambda lv: f"{lv} (n={level_n[lv]:,})")
 panel_order = [f"{lv} (n={level_n[lv]:,})" for lv in ORDER]
 
 overall = d["Depression"].mean() * 100
-overall_df = pd.DataFrame({"Panel": panel_order, "overall": overall})
 
 # 3. Chart
-base = alt.Chart(stats).encode(
+# Data lives on the layered chart so every layer (bars, labels, rule) is filtered
+# per panel by the facet.
+base = alt.Chart().encode(
     x=alt.X("AgeGroup:N", sort=AGES, title="Age group", axis=alt.Axis(labelAngle=0)),
     xOffset=alt.XOffset("Gender:N"),
 )
-bars = base.mark_bar().encode(
+bars = base.mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3).encode(
     y=alt.Y("rate_pct:Q", title="Depression rate (%)", scale=alt.Scale(domain=[0, 100])),
     color=alt.Color("Gender:N", scale=alt.Scale(domain=list(COLORS), range=list(COLORS.values()))),
     tooltip=["Level", "AgeGroup", "Gender",
              alt.Tooltip("rate_pct:Q", format=".1f", title="Depression rate (%)"),
              alt.Tooltip("n:Q", title="Students")],
 )
-labels = base.mark_text(dy=-6, fontSize=10).encode(
+labels = base.mark_text(dy=-5, fontSize=10, color="#333333").encode(
     y="rate_pct:Q", text=alt.Text("rate_pct:Q", format=".0f"))
-rule = (alt.Chart(overall_df)
-        .mark_rule(color="gray", strokeDash=[5, 4])
-        .encode(y="overall:Q"))
+rule = alt.Chart().mark_rule(color="gray", strokeDash=[5, 4]).encode(y=alt.datum(overall))
 
 chart = (
     alt.layer(bars, labels, rule, data=stats)
-    .properties(width=180, height=280)
+    .properties(width=170, height=280)
     .facet(column=alt.Column("Panel:N", sort=panel_order, title=None))
     .properties(title={
         "text": "Depression Rate by Age Group and Gender, Split by Degree Level",
